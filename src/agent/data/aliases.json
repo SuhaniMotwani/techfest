@@ -1,0 +1,761 @@
+{
+  "pant": {
+    "field": "category",
+    "value": [
+      "jeans",
+      "track pants"
+    ],
+    "confidence": "low"
+  },
+  "pants": {
+    "field": "category",
+    "value": [
+      "jeans",
+      "track pants"
+    ],
+    "confidence": "low"
+  },
+  "shoe": {
+    "field": "category",
+    "value": [
+      "running shoes",
+      "sneakers"
+    ],
+    "confidence": "low"
+  },
+  "shoes": {
+    "field": "category",
+    "value": [
+      "running shoes",
+      "sneakers"
+    ],
+    "confidence": "low"
+  },
+  "sports shoe": {
+    "field": "category",
+    "value": [
+      "running shoes",
+      "sneakers"
+    ],
+    "confidence": "low"
+  },
+  "sports shoes": {
+    "field": "category",
+    "value": [
+      "running shoes",
+      "sneakers"
+    ],
+    "confidence": "low"
+  },
+  "trouser": {
+    "field": "category",
+    "value": [
+      "jeans",
+      "track pants"
+    ],
+    "confidence": "low"
+  },
+  "trousers": {
+    "field": "category",
+    "value": [
+      "jeans",
+      "track pants"
+    ],
+    "confidence": "low"
+  },
+  "back pack": {
+    "field": "category",
+    "value": "backpacks",
+    "confidence": "high"
+  },
+  "bag": {
+    "field": "category",
+    "value": "backpacks",
+    "confidence": "low"
+  },
+  "bag pack": {
+    "field": "category",
+    "value": "backpacks",
+    "confidence": "high"
+  },
+  "bagpack": {
+    "field": "category",
+    "value": "backpacks",
+    "confidence": "high"
+  },
+  "daypack": {
+    "field": "category",
+    "value": "backpacks",
+    "confidence": "high"
+  },
+  "knapsack": {
+    "field": "category",
+    "value": "backpacks",
+    "confidence": "high"
+  },
+  "rucksack": {
+    "field": "category",
+    "value": "backpacks",
+    "confidence": "high"
+  },
+  "baseball cap": {
+    "field": "category",
+    "value": "caps",
+    "confidence": "high"
+  },
+  "hat": {
+    "field": "category",
+    "value": "caps",
+    "confidence": "low"
+  },
+  "sports cap": {
+    "field": "category",
+    "value": "caps",
+    "confidence": "high"
+  },
+  "sun cap": {
+    "field": "category",
+    "value": "caps",
+    "confidence": "high"
+  },
+  "frock": {
+    "field": "category",
+    "value": "dresses",
+    "confidence": "high"
+  },
+  "gown": {
+    "field": "category",
+    "value": "dresses",
+    "confidence": "high"
+  },
+  "maxi dress": {
+    "field": "category",
+    "value": "dresses",
+    "confidence": "high"
+  },
+  "midi dress": {
+    "field": "category",
+    "value": "dresses",
+    "confidence": "high"
+  },
+  "shirt dress": {
+    "field": "category",
+    "value": "dresses",
+    "confidence": "high"
+  },
+  "shirt dresses": {
+    "field": "category",
+    "value": "dresses",
+    "confidence": "high"
+  },
+  "sundress": {
+    "field": "category",
+    "value": "dresses",
+    "confidence": "high"
+  },
+  "earbud": {
+    "field": "category",
+    "value": "headphones",
+    "confidence": "high"
+  },
+  "earphone": {
+    "field": "category",
+    "value": "headphones",
+    "confidence": "high"
+  },
+  "headset": {
+    "field": "category",
+    "value": "headphones",
+    "confidence": "high"
+  },
+  "in-ear": {
+    "field": "category",
+    "value": "headphones",
+    "confidence": "high"
+  },
+  "on ear": {
+    "field": "category",
+    "value": "headphones",
+    "confidence": "high"
+  },
+  "on-ear": {
+    "field": "category",
+    "value": "headphones",
+    "confidence": "high"
+  },
+  "over ear": {
+    "field": "category",
+    "value": "headphones",
+    "confidence": "high"
+  },
+  "over-ear": {
+    "field": "category",
+    "value": "headphones",
+    "confidence": "high"
+  },
+  "fleece hoodie": {
+    "field": "category",
+    "value": "hoodies",
+    "confidence": "high"
+  },
+  "hooded pullover": {
+    "field": "category",
+    "value": "hoodies",
+    "confidence": "high"
+  },
+  "hooded sweatshirt": {
+    "field": "category",
+    "value": "hoodies",
+    "confidence": "high"
+  },
+  "hoodie": {
+    "field": "category",
+    "value": "hoodies",
+    "confidence": "high"
+  },
+  "hoody": {
+    "field": "category",
+    "value": "hoodies",
+    "confidence": "high"
+  },
+  "pullover": {
+    "field": "category",
+    "value": "hoodies",
+    "confidence": "low"
+  },
+  "sweat shirt": {
+    "field": "category",
+    "value": "hoodies",
+    "confidence": "low"
+  },
+  "sweatshirt": {
+    "field": "category",
+    "value": "hoodies",
+    "confidence": "low"
+  },
+  "zip hoodie": {
+    "field": "category",
+    "value": "hoodies",
+    "confidence": "high"
+  },
+  "blazer": {
+    "field": "category",
+    "value": "jackets",
+    "confidence": "low"
+  },
+  "bomber jacket": {
+    "field": "category",
+    "value": "jackets",
+    "confidence": "high"
+  },
+  "coat": {
+    "field": "category",
+    "value": "jackets",
+    "confidence": "high"
+  },
+  "denim jacket": {
+    "field": "category",
+    "value": "jackets",
+    "confidence": "high"
+  },
+  "denim jackets": {
+    "field": "category",
+    "value": "jackets",
+    "confidence": "high"
+  },
+  "parka": {
+    "field": "category",
+    "value": "jackets",
+    "confidence": "high"
+  },
+  "puffer": {
+    "field": "category",
+    "value": "jackets",
+    "confidence": "high"
+  },
+  "puffer jacket": {
+    "field": "category",
+    "value": "jackets",
+    "confidence": "high"
+  },
+  "windbreaker": {
+    "field": "category",
+    "value": "jackets",
+    "confidence": "high"
+  },
+  "windcheater": {
+    "field": "category",
+    "value": "jackets",
+    "confidence": "high"
+  },
+  "denim": {
+    "field": "category",
+    "value": "jeans",
+    "confidence": "low"
+  },
+  "denim pants": {
+    "field": "category",
+    "value": "jeans",
+    "confidence": "high"
+  },
+  "denim trousers": {
+    "field": "category",
+    "value": "jeans",
+    "confidence": "high"
+  },
+  "kurti": {
+    "field": "category",
+    "value": "kurtas",
+    "confidence": "high"
+  },
+  "athletic shoes": {
+    "field": "category",
+    "value": "running shoes",
+    "confidence": "high"
+  },
+  "jogging shoe": {
+    "field": "category",
+    "value": "running shoes",
+    "confidence": "high"
+  },
+  "jogging shoes": {
+    "field": "category",
+    "value": "running shoes",
+    "confidence": "high"
+  },
+  "marathon shoes": {
+    "field": "category",
+    "value": "running shoes",
+    "confidence": "high"
+  },
+  "runner": {
+    "field": "category",
+    "value": "running shoes",
+    "confidence": "low"
+  },
+  "runners": {
+    "field": "category",
+    "value": "running shoes",
+    "confidence": "high"
+  },
+  "running sneaker": {
+    "field": "category",
+    "value": "running shoes",
+    "confidence": "high"
+  },
+  "running sneakers": {
+    "field": "category",
+    "value": "running shoes",
+    "confidence": "high"
+  },
+  "trail shoes": {
+    "field": "category",
+    "value": "running shoes",
+    "confidence": "high"
+  },
+  "chappal": {
+    "field": "category",
+    "value": "sandals",
+    "confidence": "high"
+  },
+  "flip flop": {
+    "field": "category",
+    "value": "sandals",
+    "confidence": "high"
+  },
+  "flip flops": {
+    "field": "category",
+    "value": "sandals",
+    "confidence": "high"
+  },
+  "flip-flop": {
+    "field": "category",
+    "value": "sandals",
+    "confidence": "high"
+  },
+  "flip-flops": {
+    "field": "category",
+    "value": "sandals",
+    "confidence": "high"
+  },
+  "floater": {
+    "field": "category",
+    "value": "sandals",
+    "confidence": "high"
+  },
+  "slide": {
+    "field": "category",
+    "value": "sandals",
+    "confidence": "high"
+  },
+  "slipper": {
+    "field": "category",
+    "value": "sandals",
+    "confidence": "high"
+  },
+  "button down": {
+    "field": "category",
+    "value": "shirts",
+    "confidence": "high"
+  },
+  "button up": {
+    "field": "category",
+    "value": "shirts",
+    "confidence": "high"
+  },
+  "button-down": {
+    "field": "category",
+    "value": "shirts",
+    "confidence": "high"
+  },
+  "button-up": {
+    "field": "category",
+    "value": "shirts",
+    "confidence": "high"
+  },
+  "casual shirt": {
+    "field": "category",
+    "value": "shirts",
+    "confidence": "high"
+  },
+  "collared shirt": {
+    "field": "category",
+    "value": "shirts",
+    "confidence": "high"
+  },
+  "denim shirt": {
+    "field": "category",
+    "value": "shirts",
+    "confidence": "high"
+  },
+  "denim shirts": {
+    "field": "category",
+    "value": "shirts",
+    "confidence": "high"
+  },
+  "dress shirt": {
+    "field": "category",
+    "value": "shirts",
+    "confidence": "high"
+  },
+  "formal shirt": {
+    "field": "category",
+    "value": "shirts",
+    "confidence": "high"
+  },
+  "canvas shoe": {
+    "field": "category",
+    "value": "sneakers",
+    "confidence": "high"
+  },
+  "canvas shoes": {
+    "field": "category",
+    "value": "sneakers",
+    "confidence": "high"
+  },
+  "casual shoe": {
+    "field": "category",
+    "value": "sneakers",
+    "confidence": "high"
+  },
+  "casual shoes": {
+    "field": "category",
+    "value": "sneakers",
+    "confidence": "high"
+  },
+  "kicks": {
+    "field": "category",
+    "value": "sneakers",
+    "confidence": "high"
+  },
+  "skate shoes": {
+    "field": "category",
+    "value": "sneakers",
+    "confidence": "high"
+  },
+  "trainer": {
+    "field": "category",
+    "value": "sneakers",
+    "confidence": "high"
+  },
+  "polo": {
+    "field": "category",
+    "value": "t-shirts",
+    "confidence": "low"
+  },
+  "polo shirt": {
+    "field": "category",
+    "value": "t-shirts",
+    "confidence": "low"
+  },
+  "t shirt": {
+    "field": "category",
+    "value": "t-shirts",
+    "confidence": "high"
+  },
+  "t-shirt": {
+    "field": "category",
+    "value": "t-shirts",
+    "confidence": "high"
+  },
+  "tee": {
+    "field": "category",
+    "value": "t-shirts",
+    "confidence": "high"
+  },
+  "tee shirt": {
+    "field": "category",
+    "value": "t-shirts",
+    "confidence": "high"
+  },
+  "tee shirts": {
+    "field": "category",
+    "value": "t-shirts",
+    "confidence": "high"
+  },
+  "tee-shirt": {
+    "field": "category",
+    "value": "t-shirts",
+    "confidence": "high"
+  },
+  "tshirt": {
+    "field": "category",
+    "value": "t-shirts",
+    "confidence": "high"
+  },
+  "jogger": {
+    "field": "category",
+    "value": "track pants",
+    "confidence": "high"
+  },
+  "jogging bottoms": {
+    "field": "category",
+    "value": "track pants",
+    "confidence": "high"
+  },
+  "jogging pants": {
+    "field": "category",
+    "value": "track pants",
+    "confidence": "high"
+  },
+  "lowers": {
+    "field": "category",
+    "value": "track pants",
+    "confidence": "high"
+  },
+  "sweat pant": {
+    "field": "category",
+    "value": "track pants",
+    "confidence": "high"
+  },
+  "sweat pants": {
+    "field": "category",
+    "value": "track pants",
+    "confidence": "high"
+  },
+  "sweatpant": {
+    "field": "category",
+    "value": "track pants",
+    "confidence": "high"
+  },
+  "track bottoms": {
+    "field": "category",
+    "value": "track pants",
+    "confidence": "high"
+  },
+  "track pant": {
+    "field": "category",
+    "value": "track pants",
+    "confidence": "high"
+  },
+  "track trousers": {
+    "field": "category",
+    "value": "track pants",
+    "confidence": "high"
+  },
+  "trackies": {
+    "field": "category",
+    "value": "track pants",
+    "confidence": "high"
+  },
+  "trackpant": {
+    "field": "category",
+    "value": "track pants",
+    "confidence": "high"
+  },
+  "bifold": {
+    "field": "category",
+    "value": "wallets",
+    "confidence": "high"
+  },
+  "billfold": {
+    "field": "category",
+    "value": "wallets",
+    "confidence": "high"
+  },
+  "card holder": {
+    "field": "category",
+    "value": "wallets",
+    "confidence": "high"
+  },
+  "cardholder": {
+    "field": "category",
+    "value": "wallets",
+    "confidence": "high"
+  },
+  "purse": {
+    "field": "category",
+    "value": "wallets",
+    "confidence": "low"
+  },
+  "analog watch": {
+    "field": "category",
+    "value": "watches",
+    "confidence": "high"
+  },
+  "chronograph": {
+    "field": "category",
+    "value": "watches",
+    "confidence": "high"
+  },
+  "smartwatch": {
+    "field": "category",
+    "value": "watches",
+    "confidence": "low"
+  },
+  "timepiece": {
+    "field": "category",
+    "value": "watches",
+    "confidence": "high"
+  },
+  "wrist watch": {
+    "field": "category",
+    "value": "watches",
+    "confidence": "high"
+  },
+  "wristwatch": {
+    "field": "category",
+    "value": "watches",
+    "confidence": "high"
+  },
+  "cream": {
+    "field": "colour",
+    "value": "beige",
+    "confidence": "low"
+  },
+  "khaki": {
+    "field": "colour",
+    "value": "beige",
+    "confidence": "low"
+  },
+  "nude": {
+    "field": "colour",
+    "value": "beige",
+    "confidence": "low"
+  },
+  "sand": {
+    "field": "colour",
+    "value": "beige",
+    "confidence": "low"
+  },
+  "royal blue": {
+    "field": "colour",
+    "value": "blue",
+    "confidence": "high"
+  },
+  "sky blue": {
+    "field": "colour",
+    "value": "blue",
+    "confidence": "high"
+  },
+  "chocolate": {
+    "field": "colour",
+    "value": "brown",
+    "confidence": "low"
+  },
+  "coffee": {
+    "field": "colour",
+    "value": "brown",
+    "confidence": "low"
+  },
+  "golden": {
+    "field": "colour",
+    "value": "gold",
+    "confidence": "high"
+  },
+  "rose gold": {
+    "field": "colour",
+    "value": "gold",
+    "confidence": "low"
+  },
+  "bottle green": {
+    "field": "colour",
+    "value": "green",
+    "confidence": "high"
+  },
+  "charcoal": {
+    "field": "colour",
+    "value": "grey",
+    "confidence": "low"
+  },
+  "gray": {
+    "field": "colour",
+    "value": "grey",
+    "confidence": "high"
+  },
+  "burgundy": {
+    "field": "colour",
+    "value": "maroon",
+    "confidence": "low"
+  },
+  "wine": {
+    "field": "colour",
+    "value": "maroon",
+    "confidence": "low"
+  },
+  "navy blue": {
+    "field": "colour",
+    "value": "navy",
+    "confidence": "high"
+  },
+  "olive green": {
+    "field": "colour",
+    "value": "olive",
+    "confidence": "high"
+  },
+  "baby pink": {
+    "field": "colour",
+    "value": "pink",
+    "confidence": "high"
+  },
+  "hot pink": {
+    "field": "colour",
+    "value": "pink",
+    "confidence": "high"
+  },
+  "silvery": {
+    "field": "colour",
+    "value": "silver",
+    "confidence": "high"
+  },
+  "ivory": {
+    "field": "colour",
+    "value": "white",
+    "confidence": "low"
+  },
+  "off white": {
+    "field": "colour",
+    "value": "white",
+    "confidence": "low"
+  },
+  "off-white": {
+    "field": "colour",
+    "value": "white",
+    "confidence": "low"
+  },
+  "mustard": {
+    "field": "colour",
+    "value": "yellow",
+    "confidence": "low"
+  }
+}

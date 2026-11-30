@@ -1,0 +1,2290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anticipatory Shopping Agent</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-alt: #f1f5f9;
+    --ink: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --accent: #1d4ed8;
+    --accent-soft: #dbeafe;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+    --err: #b91c1c;
+    --err-bg: #fee2e2;
+    --radius: 12px;
+    --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  body.presentation-mode {
+    font-size: 21px;
+  }
+  body.presentation-mode .hide-in-presentation {
+    display: none !important;
+  }
+  body.presentation-mode .container {
+    max-width: 1740px;
+    padding: 16px 24px;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .container {
+    max-width: 1520px;
+    margin: 0 auto;
+    padding: 20px 20px 48px;
+  }
+
+  header.top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 20px;
+  }
+
+  .title-block h1 {
+    margin: 0 0 4px;
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+
+  .title-block .pitch {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1rem;
+  }
+
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  button, select {
+    font: inherit;
+    cursor: pointer;
+    border-radius: 8px;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 7px 13px;
+    font-weight: 600;
+  }
+
+  button:hover:not(:disabled) {
+    background: var(--surface-alt);
+    border-color: #94a3b8;
+  }
+
+  button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  button.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
+  button.primary:hover:not(:disabled) {
+    background: #1e40af;
+    border-color: #1e40af;
+  }
+
+  button.active-toggle {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #ffffff;
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }
+
+  /* 1. Request Bar */
+  .request-bar {
+    margin-bottom: 18px;
+  }
+
+  .input-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .input-row label {
+    font-weight: 700;
+  }
+
+  #request-input {
+    flex: 1 1 320px;
+    min-width: 220px;
+    font: inherit;
+    padding: 10px 12px;
+    border: 2px solid #94a3b8;
+    border-radius: 8px;
+    color: var(--ink);
+    background: #ffffff;
+  }
+
+  .chips-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .chip-btn {
+    font-size: 0.84rem;
+    padding: 6px 10px;
+    font-weight: 500;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+  }
+
+  .chip-btn.selected {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: #1e3a8a;
+    font-weight: 700;
+  }
+
+  .controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .sliders-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-left: auto;
+    align-items: center;
+  }
+
+  .slider-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .slider-box input[type="range"] {
+    width: 120px;
+  }
+
+  .voice-strip {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-alt);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .voice-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .mic-state-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .mic-state-badge.listening { background: var(--ok-bg); color: #14532d; border-color: var(--ok); }
+  .mic-state-badge.denied { background: var(--err-bg); color: var(--err); border-color: #fca5a5; }
+
+  .voice-notes {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .sim-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .kbd-hint {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  .alert-bar {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    border: 2px solid transparent;
+    display: none;
+  }
+  .alert-bar.show { display: block; }
+  .alert-bar.info { background: var(--accent-soft); border-color: #93c5fd; color: #1e3a8a; }
+  .alert-bar.warn { background: var(--warn-bg); border-color: #f59e0b; color: #78350f; }
+  .alert-bar.error { background: var(--err-bg); border-color: #fca5a5; color: var(--err); }
+
+  /* 2. Three Panels */
+  .three-panels {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+
+  @media (max-width: 1120px) {
+    .three-panels {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .panel h2 {
+    margin: 0 0 12px;
+    font-size: 1.15rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+
+  .word-counter {
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .speech-bubble {
+    min-height: 150px;
+    background: var(--surface-alt);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 8px;
+  }
+
+  .word-token {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: #e2e8f0;
+    color: #475569;
+    font-weight: 500;
+  }
+
+  .word-token.newest {
+    background: #fef08a;
+    color: #0f172a;
+    border: 2px solid #ca8a04;
+    font-weight: 800;
+    animation: popIn 0.2s ease-out;
+  }
+
+  .live-transcript-box {
+    margin-top: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px dashed #94a3b8;
+    font-size: 0.86rem;
+    display: none;
+  }
+  .live-transcript-box.show { display: block; }
+
+  .placeholder-note {
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* Filter Cards */
+  .filter-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+
+  .filter-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 11px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: var(--surface);
+  }
+
+  .filter-card.state-empty {
+    background: var(--surface-alt);
+    border-color: #cbd5e1;
+    color: var(--muted);
+  }
+
+  .filter-card.state-guess {
+    border-style: dashed;
+    border-color: #2563eb;
+    background: #eff6ff;
+  }
+
+  .filter-card.state-confirmed {
+    border-style: solid;
+    border-color: var(--ok);
+    background: #f0fdf4;
+  }
+
+  .filter-card.state-corrected {
+    border-style: solid;
+    border-color: var(--warn);
+    background: var(--warn-bg);
+    animation: amberFade 1.5s ease-out forwards;
+  }
+
+  .filter-card.state-waiting {
+    border-style: dashed;
+    border-color: var(--warn);
+    background: #fffbeb;
+  }
+
+  .filter-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  .filter-icon {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+  }
+
+  .filter-right {
+    text-align: right;
+    font-size: 0.9rem;
+  }
+
+  .filter-val-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .old-val {
+    text-decoration: line-through;
+    color: #92400e;
+    font-weight: 500;
+  }
+
+  .new-val {
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .state-badge {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+  }
+
+  .status-footer {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+
+  .status-line {
+    font-weight: 700;
+    color: var(--ink);
+    font-size: 0.94rem;
+  }
+
+  .searches-badge {
+    font-size: 0.84rem;
+    font-weight: 700;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+
+  /* Readiness meter & gates checklist */
+  .readiness-box {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  .readiness-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .readiness-sub {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin: 2px 0 6px;
+  }
+
+  .meter-track {
+    width: 100%;
+    height: 12px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .meter-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    transition: width 0.2s ease, background-color 0.2s ease;
+  }
+  .meter-fill.all-pass {
+    background: var(--ok);
+  }
+
+  .gates-list {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4px;
+    font-size: 0.8rem;
+  }
+
+  .gate-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+  }
+
+  .gate-item.pass {
+    background: #f0fdf4;
+    border-color: #86efac;
+    color: #14532d;
+  }
+
+  .gate-item.fail {
+    background: #fff7ed;
+    border-color: #fdba74;
+    color: #7c2d12;
+  }
+
+  .gate-name {
+    font-weight: 700;
+  }
+
+  .gate-detail {
+    color: var(--muted);
+    font-size: 0.76rem;
+    text-align: right;
+  }
+
+  /* Shelf panel */
+  .shelf-status {
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .shelf-status.fit-one {
+    background: var(--ok-bg);
+    border-color: var(--ok);
+    color: #14532d;
+  }
+
+  .commit-banner {
+    display: none;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--ok-bg);
+    border: 2px solid var(--ok);
+    color: #14532d;
+    font-weight: 800;
+    margin-bottom: 12px;
+    animation: slideCard 0.25s ease-out;
+  }
+  .commit-banner.show { display: block; }
+
+  .product-card {
+    display: none;
+    border: 2px solid var(--ok);
+    border-radius: 10px;
+    padding: 12px 14px;
+    background: #ffffff;
+    animation: slideCard 0.25s ease-out;
+  }
+  .product-card.show { display: block; }
+  .product-card .p-title {
+    font-weight: 800;
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+  }
+  .product-card .p-meta {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  /* 3. The Race */
+  .race-panel {
+    margin-bottom: 18px;
+  }
+
+  .race-lane-row {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0;
+  }
+
+  @media (max-width: 600px) {
+    .race-lane-row {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .lane-label {
+    font-weight: 700;
+    font-size: 0.92rem;
+  }
+
+  .ticks-track {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .tick {
+    min-width: 34px;
+    padding: 4px 7px;
+    border-radius: 8px;
+    border: 2px solid var(--border);
+    background: var(--surface-alt);
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .tick.seen {
+    background: #e2e8f0;
+    color: var(--ink);
+    border-color: #94a3b8;
+  }
+
+  .tick.current {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+  }
+
+  .tick.has-filter {
+    background: #dbeafe;
+    border-color: #2563eb;
+    color: #1e3a8a;
+    font-weight: 700;
+  }
+
+  .tick.has-marker {
+    background: var(--warn-bg);
+    border-color: var(--warn);
+    color: #78350f;
+    font-weight: 700;
+  }
+
+  .tick.has-commit {
+    background: var(--ok-bg);
+    border-color: var(--ok);
+    color: #14532d;
+    font-weight: 800;
+  }
+
+  .tick.base-answer {
+    background: #ede9fe;
+    border-color: #6d28d9;
+    color: #4c1d95;
+    font-weight: 800;
+  }
+
+  .race-middle {
+    text-align: center;
+    font-weight: 700;
+    padding: 6px 10px;
+    background: var(--surface-alt);
+    border-radius: 8px;
+    margin: 6px 0;
+    font-size: 0.95rem;
+  }
+
+  /* 4. Result Card */
+  .result-card {
+    display: none;
+    border: 2px solid var(--ink);
+  }
+  .result-card.show { display: block; }
+
+  .final-check-box {
+    margin-bottom: 14px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: var(--surface-alt);
+  }
+
+  .final-check-box h3 {
+    margin: 0 0 6px;
+    font-size: 1rem;
+  }
+
+  .final-check-detail {
+    font-size: 0.9rem;
+    margin: 3px 0;
+  }
+
+  .result-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  @media (max-width: 780px) {
+    .result-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .result-box {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    background: var(--surface-alt);
+  }
+
+  .result-box h3 {
+    margin: 0 0 8px;
+    font-size: 1rem;
+  }
+
+  .verdict-pill {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+  }
+  .verdict-ok { background: var(--ok-bg); color: #14532d; border: 1px solid var(--ok); }
+  .verdict-warn { background: var(--warn-bg); color: #78350f; border: 1px solid var(--warn); }
+  .verdict-info { background: var(--accent-soft); color: #1e3a8a; border: 1px solid var(--accent); }
+
+  /* Dialogs */
+  dialog {
+    max-width: 840px;
+    width: calc(100% - 32px);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.25);
+  }
+
+  dialog::backdrop {
+    background: rgba(15, 23, 42, 0.55);
+  }
+
+  .dialog-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+
+  .dialog-head h2 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  table.summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    margin: 10px 0 14px;
+  }
+
+  table.summary-table th,
+  table.summary-table td {
+    border: 1px solid var(--border);
+    padding: 6px 8px;
+    text-align: left;
+  }
+
+  table.summary-table th {
+    background: var(--surface-alt);
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.92); opacity: 0.5; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  @keyframes slideCard {
+    from { transform: translateY(8px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  @keyframes amberFade {
+    0% { background-color: #fde68a; }
+    100% { background-color: #fef3c7; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="top-bar">
+    <div class="title-block">
+      <h1>Anticipatory Shopping Agent</h1>
+      <p class="pitch">It starts walking to the shelf before you finish the sentence.</p>
+    </div>
+    <div class="header-actions">
+      <button type="button" id="btn-safety" class="hide-in-presentation">How it stays safe</button>
+      <button type="button" id="btn-summary" class="hide-in-presentation">How good is it?</button>
+      <button type="button" id="btn-budget" class="hide-in-presentation">Search budget</button>
+      <button type="button" id="btn-present" aria-pressed="false">Presentation mode</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- 1. REQUEST BAR -->
+    <section class="panel request-bar" aria-label="Request controls">
+      <div class="input-row">
+        <label for="request-input">Shopper request:</label>
+        <input type="text" id="request-input" maxlength="600" placeholder="Type a request or pick an example below">
+      </div>
+
+      <div id="example-chips" class="chips-wrap hide-in-presentation" aria-label="Example requests"></div>
+
+      <div class="controls-row">
+        <button type="button" id="btn-play" class="primary">Play</button>
+        <button type="button" id="btn-pause" disabled>Pause</button>
+        <button type="button" id="btn-step">Step word</button>
+        <button type="button" id="btn-restart" disabled>Restart</button>
+
+        <label class="sim-label" title="Lowercases and strips punctuation to simulate an ASR transcript offline">
+          <input type="checkbox" id="chk-voice-sim">
+          Voice simulation
+        </label>
+
+        <div class="sliders-group">
+          <div class="slider-box">
+            <label for="budget-slider">Allowed wasted searches:</label>
+            <input type="range" id="budget-slider" min="0" max="10" step="1" value="9">
+            <span id="budget-label">9</span>
+          </div>
+          <div class="slider-box">
+            <label for="speed-slider">Speed:</label>
+            <input type="range" id="speed-slider" min="0.5" max="6" step="0.5" value="2">
+            <span id="speed-label">2.0 words/sec</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Voice Speak Controls -->
+      <div class="voice-strip hide-in-presentation" aria-label="Live microphone input">
+        <div class="voice-controls">
+          <label for="voice-lang"><strong>Speak:</strong></label>
+          <select id="voice-lang" aria-label="Speech recognition language">
+            <option value="en-IN" selected>en-IN (India)</option>
+            <option value="en-US">en-US</option>
+            <option value="en-GB">en-GB</option>
+          </select>
+          <button type="button" id="btn-speak">Speak</button>
+          <button type="button" id="btn-speak-stop" disabled>Stop</button>
+          <span id="mic-state-badge" class="mic-state-badge">stopped</span>
+        </div>
+        <div id="voice-notes" class="voice-notes">
+          Chrome and Edge send audio to their speech service; nothing is stored by this page.
+          Note: Roman-script Hinglish may be misheard by the recogniser and Devanagari script output is not supported by the agent.
+        </div>
+        <div id="live-transcript-box" class="live-transcript-box"></div>
+      </div>
+
+      <div class="kbd-hint hide-in-presentation">Shortcuts: Space = Play/Pause, Right arrow = Step word, R = Restart</div>
+      <div id="alert-bar" class="alert-bar" role="status"></div>
+    </section>
+
+    <!-- 2. THREE PANELS -->
+    <section class="three-panels" aria-label="Live streaming state">
+      <!-- 2a -->
+      <article class="panel" aria-label="What the shopper says">
+        <h2>
+          <span>What the shopper says</span>
+          <span id="word-counter" class="word-counter">word 0 of 0</span>
+        </h2>
+        <div id="speech-bubble" class="speech-bubble">
+          <span class="placeholder-note">Press Play or Step word to start streaming tokens.</span>
+        </div>
+      </article>
+
+      <!-- 2b -->
+      <article class="panel" aria-label="What the agent understands">
+        <h2><span>What the agent understands</span></h2>
+        <div id="filter-grid" class="filter-grid"></div>
+        <div class="status-footer">
+          <span id="status-line" class="status-line">Waiting to start…</span>
+          <span id="searches-counter" class="searches-badge">searches used: 0 / wasted: 0</span>
+        </div>
+        <div class="readiness-box" aria-label="Commit safety checklist and readiness">
+          <div class="readiness-header">
+            <span>Safety checklist</span>
+            <span id="readiness-text">0/10 (0%)</span>
+          </div>
+          <div class="readiness-sub">Readiness: share of safety checks passed. It commits only when ALL pass. This is not a probability.</div>
+          <div class="meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="readiness-bar">
+            <div class="meter-fill" id="readiness-fill"></div>
+          </div>
+          <ul id="gates-list" class="gates-list"></ul>
+        </div>
+      </article>
+
+      <!-- 2c -->
+      <article class="panel" aria-label="The shelf">
+        <h2><span>The shelf</span></h2>
+        <div id="shelf-status" class="shelf-status">Not searched yet</div>
+        <div id="commit-banner" class="commit-banner"></div>
+        <div id="commit-card" class="product-card">
+          <div id="commit-title" class="p-title"></div>
+          <div id="commit-meta" class="p-meta"></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 3. THE RACE -->
+    <section class="panel race-panel" aria-label="The race against baseline">
+      <h2><span>The race</span></h2>
+      <div class="race-lane-row">
+        <div class="lane-label">Our agent</div>
+        <div id="lane-ours" class="ticks-track"></div>
+      </div>
+      <div id="race-middle" class="race-middle">Press Play to race our agent against the baseline.</div>
+      <div class="race-lane-row">
+        <div class="lane-label">Baseline</div>
+        <div id="lane-base" class="ticks-track"></div>
+      </div>
+    </section>
+
+    <!-- 4. RESULT CARD -->
+    <section id="result-card" class="panel result-card" aria-label="Final result comparison">
+      <h2><span>Final Comparison</span></h2>
+
+      <div id="final-check-box" class="final-check-box">
+        <h3>Final check against the full request</h3>
+        <div id="fc-filters" class="final-check-detail"></div>
+        <div id="fc-search-mode" class="final-check-detail"></div>
+        <div id="fc-relaxed" class="final-check-detail"></div>
+        <div id="fc-agreement" class="final-check-detail" style="font-weight:700;margin-top:6px"></div>
+      </div>
+
+      <div class="result-grid">
+        <div class="result-box">
+          <h3>Our Agent</h3>
+          <div id="ours-verdict" class="verdict-pill verdict-info"></div>
+          <div id="ours-final-title" style="font-weight:800"></div>
+          <div id="ours-final-meta" style="color:var(--muted);font-size:0.9rem"></div>
+          <div id="ours-searches" style="margin-top:8px;font-weight:700"></div>
+        </div>
+        <div class="result-box">
+          <h3>Baseline Agent</h3>
+          <div id="base-verdict" class="verdict-pill verdict-info"></div>
+          <div id="base-final-title" style="font-weight:800"></div>
+          <div id="base-final-meta" style="color:var(--muted);font-size:0.9rem"></div>
+          <div id="base-searches" style="margin-top:8px;font-weight:700"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Safety Dialog -->
+<dialog id="dialog-safety" aria-labelledby="safety-title">
+  <div class="dialog-head">
+    <h2 id="safety-title">How it stays safe</h2>
+    <button type="button" data-close="dialog-safety">Close</button>
+  </div>
+  <p>The product we want satisfies every valid filter the shopper mentions. Because of that subset property, if the filters read so far are right and narrow down to just one product in the catalogue, that single product is guaranteed to be the answer unless the shopper later changes their mind.</p>
+  <p>An early commit can only go wrong in three ways: a filter is misread, a value is retracted or corrected later in the sentence, or a multi-word number or phrase is cut off before it finishes.</p>
+  <p>To prevent those errors, the agent stays silent while a correction marker might still be coming, while a number or phrase is unfinished, or when two different values conflict, and it waits one extra word after every change (two words after punctuation). A correction arriving long after everything else cannot be predicted in advance, which is why the final answer is always verified at the end of the request.</p>
+</dialog>
+
+<!-- Summary Dialog -->
+<dialog id="dialog-summary" aria-labelledby="summary-title">
+  <div class="dialog-head">
+    <h2 id="summary-title">How good is it?</h2>
+    <button type="button" data-close="dialog-summary">Close</button>
+  </div>
+  <div id="summary-body"></div>
+  <p style="font-size:0.9rem;color:var(--muted);margin-bottom:4px">
+    A <strong>wrong commit</strong> happens whenever an early commit picks a non-target product, costing a full 1.0-point penalty for that request.
+    <strong>SCORE</strong> combines final accuracy (0.4), earliness bonus (up to 0.6) minus wrong-commit penalties and 0.02 per wasted search beyond the first, averaged and multiplied by 100.
+  </p>
+</dialog>
+
+<!-- Search Budget Dialog -->
+<dialog id="dialog-budget" aria-labelledby="budget-dialog-title">
+  <div class="dialog-head">
+    <h2 id="budget-dialog-title">Search budget trade-off</h2>
+    <button type="button" data-close="dialog-budget">Close</button>
+  </div>
+  <div id="budget-body"></div>
+  <p style="font-size:0.9rem;color:var(--muted);margin-bottom:4px">
+    Tighter wasted-search caps save search calls on multi-stage queries at the cost of waiting longer before committing, while the guaranteed final verification search preserves final accuracy even when allowed wasted searches is zero.
+  </p>
+</dialog>
+
+<script>
+(function () {
+  "use strict";
+
+  var FILTER_DEFS = [
+    { key: "category", label: "Category", iconPath: "M3 7h18M6 7l1.5 12h9L18 7M9 7V5a3 3 0 0 1 6 0v2" },
+    { key: "colour", label: "Colour", iconPath: "M12 3a9 9 0 1 0 0 18 2 2 0 0 0 2-2c0-.6-.2-1.1-.6-1.5-.4-.4-.6-.9-.6-1.5a2 2 0 0 1 2-2h2.2A5 5 0 0 0 21 11c0-4.4-4-8-9-8z" },
+    { key: "size", label: "Size", iconPath: "M4 8h16v8H4zM8 8v4M12 8v3M16 8v4" },
+    { key: "brand", label: "Brand", iconPath: "M4 6h7l7 7-5 5-7-7V6zM8 9.5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1z" },
+    { key: "max_price", label: "Budget", iconPath: "M7 5h10M7 9h10M9 5c3 0 5 1.8 5 4s-2 4-5 4l6 6" }
+  ];
+
+  var elInput = document.getElementById("request-input");
+  var elChips = document.getElementById("example-chips");
+  var elPlay = document.getElementById("btn-play");
+  var elPause = document.getElementById("btn-pause");
+  var elStep = document.getElementById("btn-step");
+  var elRestart = document.getElementById("btn-restart");
+  var elVoiceSim = document.getElementById("chk-voice-sim");
+  var elBudgetSlider = document.getElementById("budget-slider");
+  var elBudgetLabel = document.getElementById("budget-label");
+  var elSlider = document.getElementById("speed-slider");
+  var elSpeedLabel = document.getElementById("speed-label");
+  var elVoiceLang = document.getElementById("voice-lang");
+  var elSpeakBtn = document.getElementById("btn-speak");
+  var elSpeakStopBtn = document.getElementById("btn-speak-stop");
+  var elMicBadge = document.getElementById("mic-state-badge");
+  var elLiveTranscript = document.getElementById("live-transcript-box");
+  var elAlert = document.getElementById("alert-bar");
+  var elAnnouncer = document.getElementById("live-announcer");
+  var elCounter = document.getElementById("word-counter");
+  var elBubble = document.getElementById("speech-bubble");
+  var elFilterGrid = document.getElementById("filter-grid");
+  var elStatusLine = document.getElementById("status-line");
+  var elSearches = document.getElementById("searches-counter");
+  var elReadinessText = document.getElementById("readiness-text");
+  var elReadinessBar = document.getElementById("readiness-bar");
+  var elReadinessFill = document.getElementById("readiness-fill");
+  var elGatesList = document.getElementById("gates-list");
+  var elShelfStatus = document.getElementById("shelf-status");
+  var elCommitBanner = document.getElementById("commit-banner");
+  var elCommitCard = document.getElementById("commit-card");
+  var elCommitTitle = document.getElementById("commit-title");
+  var elCommitMeta = document.getElementById("commit-meta");
+  var elLaneOurs = document.getElementById("lane-ours");
+  var elLaneBase = document.getElementById("lane-base");
+  var elRaceMiddle = document.getElementById("race-middle");
+  var elResultCard = document.getElementById("result-card");
+  var elFcFilters = document.getElementById("fc-filters");
+  var elFcSearchMode = document.getElementById("fc-search-mode");
+  var elFcRelaxed = document.getElementById("fc-relaxed");
+  var elFcAgreement = document.getElementById("fc-agreement");
+  var elOursVerdict = document.getElementById("ours-verdict");
+  var elOursTitle = document.getElementById("ours-final-title");
+  var elOursMeta = document.getElementById("ours-final-meta");
+  var elOursSearches = document.getElementById("ours-searches");
+  var elBaseVerdict = document.getElementById("base-verdict");
+  var elBaseTitle = document.getElementById("base-final-title");
+  var elBaseMeta = document.getElementById("base-final-meta");
+  var elBaseSearches = document.getElementById("base-searches");
+  var elBtnSafety = document.getElementById("btn-safety");
+  var elBtnSummary = document.getElementById("btn-summary");
+  var elBtnBudget = document.getElementById("btn-budget");
+  var elBtnPresent = document.getElementById("btn-present");
+
+  var state = {
+    trace: null,
+    traceKey: "",
+    playIndex: 0,
+    playing: false,
+    timerId: null,
+    loading: false,
+    firstSetStep: {},
+    lastAnnouncedStep: -1,
+    liveMode: false
+  };
+
+  var voice = {
+    active: false,
+    rec: null,
+    sessionId: null,
+    sentWords: [],
+    prevInterimWords: [],
+    liveSteps: [],
+    silenceTimer: null,
+    queueChain: Promise.resolve(),
+    aborted: false
+  };
+
+  function makeSvgIcon(pathD) {
+    var ns = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "2");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
+    svg.classList.add("filter-icon");
+    var path = document.createElementNS(ns, "path");
+    path.setAttribute("d", pathD);
+    svg.appendChild(path);
+    return svg;
+  }
+
+  function showAlert(msg, kind) {
+    if (!msg) {
+      elAlert.className = "alert-bar";
+      elAlert.textContent = "";
+      return;
+    }
+    elAlert.textContent = msg;
+    elAlert.className = "alert-bar show " + (kind || "info");
+  }
+
+  function announce(msg) {
+    elAnnouncer.textContent = msg;
+  }
+
+  function clearChildren(node) {
+    while (node.firstChild) {
+      node.removeChild(node.firstChild);
+    }
+  }
+
+  function formatRupees(val) {
+    var num = Number(val);
+    if (!isFinite(num)) {
+      return String(val);
+    }
+    return "Rs " + num.toLocaleString("en-IN");
+  }
+
+  function formatProductMeta(p) {
+    if (!p) return "";
+    var parts = [];
+    if (p.id) parts.push("ID: " + p.id);
+    if (p.brand) parts.push("Brand: " + p.brand);
+    if (p.colour) parts.push("Colour: " + p.colour);
+    parts.push(p.size ? "Size: " + p.size : "One size");
+    if (p.price !== null && p.price !== undefined) parts.push(formatRupees(p.price));
+    return parts.join(" | ");
+  }
+
+  function formatFilterValue(key, val) {
+    if (val === null || val === undefined) return "";
+    if (key === "max_price") return "up to " + formatRupees(val);
+    return String(val);
+  }
+
+  function formatFiltersObject(obj) {
+    if (!obj) return "none";
+    var keys = Object.keys(obj);
+    if (!keys.length) return "none";
+    var parts = [];
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      if (obj[k] !== null && obj[k] !== undefined) {
+        parts.push(k + "=" + formatFilterValue(k, obj[k]));
+      }
+    }
+    return parts.length ? parts.join(", ") : "none";
+  }
+
+  function getPreparedInputText() {
+    var raw = elInput.value.trim();
+    if (!raw) return "";
+    if (elVoiceSim.checked) {
+      raw = raw.toLowerCase().replace(/[.,!?;:"'()\[\]{}]/g, "").replace(/\s+/g, " ").trim();
+    }
+    return raw;
+  }
+
+  function getCurrentTraceKey() {
+    return getPreparedInputText() + "|W=" + elBudgetSlider.value;
+  }
+
+  function buildEmptyFilterCards() {
+    clearChildren(elFilterGrid);
+    for (var i = 0; i < FILTER_DEFS.length; i++) {
+      var def = FILTER_DEFS[i];
+      var card = document.createElement("div");
+      card.className = "filter-card state-empty";
+
+      var left = document.createElement("div");
+      left.className = "filter-left";
+      left.appendChild(makeSvgIcon(def.iconPath));
+      var lbl = document.createElement("span");
+      lbl.textContent = def.label;
+      left.appendChild(lbl);
+
+      var right = document.createElement("div");
+      right.className = "filter-right";
+      var valRow = document.createElement("div");
+      valRow.className = "filter-val-row";
+      var txt = document.createElement("span");
+      txt.textContent = "not mentioned yet";
+      valRow.appendChild(txt);
+      right.appendChild(valRow);
+
+      card.appendChild(left);
+      card.appendChild(right);
+      elFilterGrid.appendChild(card);
+    }
+  }
+
+  function renderGatesAndReadiness(step) {
+    clearChildren(elGatesList);
+    if (!step || !step.gates || !step.gates.length) {
+      elReadinessText.textContent = "0/10 (0%)";
+      elReadinessBar.setAttribute("aria-valuenow", "0");
+      elReadinessFill.style.width = "0%";
+      elReadinessFill.classList.remove("all-pass");
+      return;
+    }
+    var gates = step.gates;
+    var passed = 0;
+    for (var i = 0; i < gates.length; i++) {
+      if (gates[i].passed) passed += 1;
+    }
+    var pct = Math.round((step.confidence || 0) * 100);
+    elReadinessText.textContent = passed + "/" + gates.length + " (" + pct + "%)";
+    elReadinessBar.setAttribute("aria-valuenow", String(pct));
+    elReadinessFill.style.width = pct + "%";
+    elReadinessFill.classList.toggle("all-pass", passed === gates.length);
+
+    for (var j = 0; j < gates.length; j++) {
+      var g = gates[j];
+      var li = document.createElement("li");
+      li.className = "gate-item " + (g.passed ? "pass" : "fail");
+
+      var left = document.createElement("span");
+      left.className = "gate-name";
+      left.textContent = (g.passed ? "\u2713 [PASS] " : "\u2717 [WAIT] ") + g.name.replace(/_/g, " ");
+
+      var right = document.createElement("span");
+      right.className = "gate-detail";
+      right.textContent = g.detail;
+
+      li.appendChild(left);
+      li.appendChild(right);
+      elGatesList.appendChild(li);
+    }
+  }
+
+  function renderFilterCards(step) {
+    clearChildren(elFilterGrid);
+    for (var i = 0; i < FILTER_DEFS.length; i++) {
+      var def = FILTER_DEFS[i];
+      var meta = step ? step.field_meta[def.key] : null;
+      var val = step ? step.filters[def.key] : null;
+      var card = document.createElement("div");
+
+      var stateClass = "state-empty";
+      var badgeText = "";
+      if (meta) {
+        if (meta.conflict || meta.pending) {
+          stateClass = "state-waiting";
+          badgeText = "|| waiting";
+        } else if (meta.corrected && val !== null) {
+          stateClass = "state-corrected";
+          badgeText = "corrected";
+        } else if (val !== null) {
+          if (meta.confidence === "high") {
+            stateClass = "state-confirmed";
+            badgeText = "confirmed";
+          } else {
+            stateClass = "state-guess";
+            badgeText = "guessing";
+          }
+        } else if (meta.candidates && meta.candidates.length > 0) {
+          stateClass = "state-guess";
+          badgeText = "guessing";
+        }
+      }
+      card.className = "filter-card " + stateClass;
+
+      var left = document.createElement("div");
+      left.className = "filter-left";
+      left.appendChild(makeSvgIcon(def.iconPath));
+      var lbl = document.createElement("span");
+      lbl.textContent = def.label;
+      left.appendChild(lbl);
+
+      var right = document.createElement("div");
+      right.className = "filter-right";
+      var valRow = document.createElement("div");
+      valRow.className = "filter-val-row";
+
+      if (!meta || (val === null && (!meta.candidates || meta.candidates.length === 0))) {
+        var emptySpan = document.createElement("span");
+        emptySpan.textContent = "not mentioned yet";
+        valRow.appendChild(emptySpan);
+      } else {
+        if (meta.corrected && meta.previous_value !== null && meta.previous_value !== undefined) {
+          var oldEl = document.createElement("s");
+          oldEl.className = "old-val";
+          oldEl.textContent = formatFilterValue(def.key, meta.previous_value);
+          valRow.appendChild(oldEl);
+        }
+        var newEl = document.createElement("span");
+        newEl.className = "new-val";
+        newEl.textContent = val !== null ? formatFilterValue(def.key, val) : ("{" + meta.candidates.join(", ") + "}");
+        valRow.appendChild(newEl);
+
+        if (badgeText) {
+          var badge = document.createElement("span");
+          badge.className = "state-badge";
+          badge.textContent = badgeText;
+          valRow.appendChild(badge);
+        }
+      }
+      right.appendChild(valRow);
+      card.appendChild(left);
+      card.appendChild(right);
+      elFilterGrid.appendChild(card);
+    }
+  }
+
+  function getStatusMessage(step) {
+    if (!step) return "Waiting to start…";
+    var f = step.flags;
+    if (f.conflict) return "Two different values heard: waiting";
+    if (f.marker_open) return "Hold on: a correction might be coming";
+    if (f.pending_number) return "Number not finished yet";
+    if (f.pending_phrase) return "Phrase not finished yet: Reading…";
+    if (f.budget_exhausted && !step.commit) return "Search budget exhausted (early searches paused until final check)";
+    if (step.commit || step.matches === "one") return "Ready to commit";
+    if (f.searched_this_word) return "Searching…";
+    return "Reading…";
+  }
+
+  function renderRaceLanes(trace, activeCount) {
+    clearChildren(elLaneOurs);
+    clearChildren(elLaneBase);
+    if (!trace || !trace.steps.length) {
+      elRaceMiddle.textContent = "Press Play to race our agent against the baseline.";
+      return;
+    }
+
+    var total = trace.steps.length;
+    for (var i = 0; i < total; i++) {
+      var s = trace.steps[i];
+      var seen = i < activeCount;
+
+      var tOur = document.createElement("div");
+      tOur.className = "tick";
+      if (seen) tOur.classList.add("seen");
+      if (i === activeCount - 1) tOur.classList.add("current");
+
+      var tags = [String(s.index)];
+      if (seen) {
+        if (s.commit) {
+          tOur.classList.add("has-commit");
+          tags.push("COMMIT");
+        } else if (s.flags.marker_open || s.corrected_fields.length > 0 || s.flags.conflict) {
+          tOur.classList.add("has-marker");
+          tags.push("!");
+        } else if (state.firstSetStep[s.index]) {
+          tOur.classList.add("has-filter");
+          tags.push("*");
+        }
+      }
+      tOur.textContent = tags.join(" ");
+      tOur.title = s.word;
+      elLaneOurs.appendChild(tOur);
+
+      var tBase = document.createElement("div");
+      tBase.className = "tick";
+      if (seen) tBase.classList.add("seen");
+      if (seen && !state.liveMode && i === total - 1) {
+        tBase.classList.add("base-answer");
+        tBase.textContent = s.index + " ANS";
+      } else {
+        tBase.textContent = String(s.index);
+      }
+      elLaneBase.appendChild(tBase);
+    }
+
+    if (activeCount === 0) {
+      elRaceMiddle.textContent = "Ready to race word by word.";
+    } else if (trace.committed_at !== null && activeCount >= trace.committed_at) {
+      var earlyVal = trace.words_early !== null && trace.words_early !== undefined ? trace.words_early : (total - trace.committed_at);
+      elRaceMiddle.textContent = "Committed " + earlyVal + " word(s) earlier than the baseline";
+    } else if (!state.liveMode && activeCount >= total) {
+      elRaceMiddle.textContent = "No early commit on this request, final answer only";
+    } else {
+      elRaceMiddle.textContent = "Streaming… word " + activeCount + " of " + total;
+    }
+  }
+
+  function renderFrame() {
+    var trace = state.trace;
+    var count = state.playIndex;
+    var isFinished = trace !== null && !state.liveMode && count >= trace.steps.length;
+
+    elPlay.disabled = state.loading || state.playing || voice.active || (isFinished && getCurrentTraceKey() === state.traceKey);
+    elPause.disabled = !state.playing;
+    elRestart.disabled = (!trace || count === 0) && !voice.active;
+    elStep.disabled = state.loading || voice.active || (isFinished && getCurrentTraceKey() === state.traceKey);
+
+    if (!trace || count === 0) {
+      elCounter.textContent = trace && !state.liveMode ? ("word 0 of " + trace.steps.length) : "word 0 of 0";
+      clearChildren(elBubble);
+      var ph = document.createElement("span");
+      ph.className = "placeholder-note";
+      ph.textContent = "Press Play, Step word, or Speak to start streaming tokens.";
+      elBubble.appendChild(ph);
+      buildEmptyFilterCards();
+      renderGatesAndReadiness(null);
+      elStatusLine.textContent = "Waiting to start…";
+      elSearches.textContent = "searches used: 0 / wasted: 0";
+      elShelfStatus.textContent = "Not searched yet";
+      elShelfStatus.className = "shelf-status";
+      elCommitBanner.className = "commit-banner";
+      elCommitBanner.textContent = "";
+      elCommitCard.className = "product-card";
+      elResultCard.className = "panel result-card";
+      renderRaceLanes(trace, 0);
+      return;
+    }
+
+    var total = trace.steps.length;
+    var step = trace.steps[count - 1];
+    elCounter.textContent = state.liveMode ? ("word " + step.index + " (live)") : ("word " + step.index + " of " + total);
+
+    clearChildren(elBubble);
+    for (var i = 0; i < count; i++) {
+      var tok = document.createElement("span");
+      tok.className = i === count - 1 ? "word-token newest" : "word-token";
+      tok.textContent = trace.steps[i].word;
+      elBubble.appendChild(tok);
+    }
+
+    renderFilterCards(step);
+    renderGatesAndReadiness(step);
+    var statusMsg = getStatusMessage(step);
+    elStatusLine.textContent = statusMsg;
+    elSearches.textContent = "searches used: " + step.searches_so_far + " / wasted: " + step.wasted_so_far + " (max " + step.max_wasted + ")";
+
+    if (step.matches === "one") {
+      elShelfStatus.textContent = "Exactly one product fits";
+      elShelfStatus.className = "shelf-status fit-one";
+    } else if (step.matches === "more_than_one") {
+      elShelfStatus.textContent = "More than one product fits";
+      elShelfStatus.className = "shelf-status";
+    } else if (step.matches === "none") {
+      elShelfStatus.textContent = "No exact match yet";
+      elShelfStatus.className = "shelf-status";
+    } else {
+      elShelfStatus.textContent = "Not searched yet";
+      elShelfStatus.className = "shelf-status";
+    }
+
+    if (trace.committed_at !== null && count >= trace.committed_at) {
+      var commitStep = trace.steps[trace.committed_at - 1];
+      var remText = state.liveMode
+        ? ("Committed at word " + trace.committed_at + " while still speaking.")
+        : ("Committed at word " + trace.committed_at + " of " + total + ". The shopper still had " + trace.words_early + " word(s) to say.");
+      elCommitBanner.textContent = remText;
+      elCommitBanner.className = "commit-banner show";
+      if (commitStep && commitStep.commit) {
+        elCommitTitle.textContent = commitStep.commit.title;
+        elCommitMeta.textContent = formatProductMeta(commitStep.commit);
+        elCommitCard.className = "product-card show";
+      }
+      if (count === trace.committed_at && state.lastAnnouncedStep !== count) {
+        announce(remText);
+      }
+    } else {
+      elCommitBanner.className = "commit-banner";
+      elCommitBanner.textContent = "";
+      elCommitCard.className = "product-card";
+    }
+
+    if (state.lastAnnouncedStep !== count) {
+      state.lastAnnouncedStep = count;
+      if (!(trace.committed_at !== null && count === trace.committed_at)) {
+        announce("Word " + step.index + ": " + statusMsg);
+      }
+    }
+
+    renderRaceLanes(trace, count);
+
+    if (!state.liveMode && count >= total && trace.final_check) {
+      elResultCard.className = "panel result-card show";
+      var fc = trace.final_check;
+      elFcFilters.textContent = "Filters used: " + formatFiltersObject(fc.filters_used);
+      elFcSearchMode.textContent = fc.reused_last_search
+        ? "Search action: reused the last search (0 extra searches)."
+        : (fc.extra_search_made ? "Search action: ran one more verification search." : "Search action: returned fallback without extra search.");
+      elFcRelaxed.textContent = fc.relaxed_filters && fc.relaxed_filters.length
+        ? "Relaxed filters: " + fc.relaxed_filters.join(" -> ")
+        : "Relaxed filters: none needed";
+
+      if (trace.committed_at !== null) {
+        elFcAgreement.textContent = trace.committed_equals_final
+          ? "Check outcome: the committed product and the final answer agree."
+          : "Check outcome: our early commit was wrong; the final check corrected it.";
+      } else {
+        elFcAgreement.textContent = "Check outcome: no early commit was made; the final check resolved the full request.";
+      }
+
+      var fin = trace.final;
+      elOursTitle.textContent = fin ? fin.title : "No match found";
+      elOursMeta.textContent = fin ? formatProductMeta(fin) : "";
+      elOursSearches.textContent = "Searches used: " + trace.searches_total + " (wasted: " + trace.wasted_searches + ")";
+
+      if (trace.committed_at !== null) {
+        if (trace.committed_equals_final) {
+          elOursVerdict.className = "verdict-pill verdict-ok";
+          elOursVerdict.textContent = "Matches what we committed";
+        } else {
+          elOursVerdict.className = "verdict-pill verdict-warn";
+          elOursVerdict.textContent = "The final answer corrected our early commit";
+        }
+      } else {
+        elOursVerdict.className = "verdict-pill verdict-info";
+        elOursVerdict.textContent = "No early commit; answered at final word";
+      }
+
+      var bfin = trace.baseline ? trace.baseline.final : null;
+      elBaseTitle.textContent = bfin ? bfin.title : "No match found";
+      elBaseMeta.textContent = bfin ? formatProductMeta(bfin) : "";
+      elBaseSearches.textContent = "Searches used: " + (trace.baseline ? trace.baseline.searches_total : 0);
+
+      if (bfin && fin && bfin.id === fin.id) {
+        elBaseVerdict.className = "verdict-pill verdict-ok";
+        elBaseVerdict.textContent = "Agrees with our final answer";
+      } else if (!bfin) {
+        elBaseVerdict.className = "verdict-pill verdict-warn";
+        elBaseVerdict.textContent = "Baseline could not match a product";
+      } else {
+        elBaseVerdict.className = "verdict-pill verdict-warn";
+        elBaseVerdict.textContent = "Baseline picked a different product";
+      }
+    } else {
+      elResultCard.className = "panel result-card";
+    }
+  }
+
+  function stopTimer() {
+    if (state.timerId !== null) {
+      clearTimeout(state.timerId);
+      state.timerId = null;
+    }
+    state.playing = false;
+  }
+
+  function computeFirstSetMap(steps) {
+    var map = {};
+    var seenFields = {};
+    for (var i = 0; i < steps.length; i++) {
+      var st = steps[i];
+      for (var j = 0; j < FILTER_DEFS.length; j++) {
+        var key = FILTER_DEFS[j].key;
+        if (!seenFields[key] && st.filters[key] !== null && st.filters[key] !== undefined) {
+          seenFields[key] = true;
+          map[st.index] = true;
+        }
+      }
+    }
+    return map;
+  }
+
+  function fetchTraceIfNeeded(callback) {
+    var raw = getPreparedInputText();
+    if (!raw) {
+      showAlert("Type a request or pick an example", "error");
+      return;
+    }
+    if (raw.length > 600) {
+      showAlert("Request is too long (maximum 600 characters).", "error");
+      return;
+    }
+    if (raw.split(/\s+/).length > 100) {
+      showAlert("Request has too many words (maximum 100 words).", "error");
+      return;
+    }
+
+    var key = getCurrentTraceKey();
+    if (state.trace && !state.liveMode && state.traceKey === key) {
+      callback();
+      return;
+    }
+
+    state.loading = true;
+    state.liveMode = false;
+    showAlert("Running agent…", "info");
+    renderFrame();
+
+    fetch("/api/run", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: raw, max_wasted: parseInt(elBudgetSlider.value, 10) })
+    })
+      .then(function (resp) {
+        return resp.json().then(function (data) { return { ok: resp.ok, data: data }; });
+      })
+      .then(function (res) {
+        state.loading = false;
+        if (!res.ok) {
+          showAlert((res.data && res.data.error) || "Could not run this request.", "error");
+          renderFrame();
+          return;
+        }
+        showAlert("", "");
+        state.trace = res.data;
+        state.traceKey = key;
+        state.playIndex = 0;
+        state.lastAnnouncedStep = -1;
+        state.firstSetStep = computeFirstSetMap(res.data.steps);
+        callback();
+      })
+      .catch(function () {
+        state.loading = false;
+        showAlert("The demo server is not running. Start it with: python demo/web_demo.py", "error");
+        renderFrame();
+      });
+  }
+
+  function scheduleNextTick() {
+    if (!state.playing || !state.trace) return;
+    if (state.playIndex >= state.trace.steps.length) {
+      stopTimer();
+      renderFrame();
+      return;
+    }
+    var wps = elVoiceSim.checked ? 2.8 : (parseFloat(elSlider.value) || 2);
+    var jitter = elVoiceSim.checked ? (0.85 + Math.random() * 0.3) : 1.0;
+    var delayMs = Math.round((1000 / wps) * jitter);
+    state.timerId = setTimeout(function () {
+      if (!state.playing || !state.trace) return;
+      state.playIndex += 1;
+      renderFrame();
+      if (state.playIndex >= state.trace.steps.length) {
+        stopTimer();
+        renderFrame();
+      } else {
+        scheduleNextTick();
+      }
+    }, delayMs);
+  }
+
+  function startPlayback() {
+    fetchTraceIfNeeded(function () {
+      if (!state.trace) return;
+      if (state.playIndex >= state.trace.steps.length) {
+        state.playIndex = 0;
+        state.lastAnnouncedStep = -1;
+      }
+      if (state.playIndex === 0) state.playIndex = 1;
+      state.playing = true;
+      renderFrame();
+      scheduleNextTick();
+    });
+  }
+
+  function pausePlayback() {
+    stopTimer();
+    renderFrame();
+  }
+
+  function stepWord() {
+    stopTimer();
+    fetchTraceIfNeeded(function () {
+      if (!state.trace) return;
+      if (state.playIndex < state.trace.steps.length) state.playIndex += 1;
+      renderFrame();
+    });
+  }
+
+  function restartPlayback() {
+    stopTimer();
+    if (voice.active) {
+      stopSpeakSession(true);
+    }
+    state.liveMode = false;
+    state.playIndex = 0;
+    state.lastAnnouncedStep = -1;
+    renderFrame();
+  }
+
+  elPlay.addEventListener("click", startPlayback);
+  elPause.addEventListener("click", pausePlayback);
+  elStep.addEventListener("click", stepWord);
+  elRestart.addEventListener("click", restartPlayback);
+
+  elSlider.addEventListener("input", function () {
+    elSpeedLabel.textContent = parseFloat(elSlider.value).toFixed(1) + " words/sec";
+  });
+
+  elBudgetSlider.addEventListener("input", function () {
+    elBudgetLabel.textContent = elBudgetSlider.value;
+    stopTimer();
+    renderFrame();
+  });
+
+  elVoiceSim.addEventListener("change", function () {
+    stopTimer();
+    renderFrame();
+  });
+
+  elInput.addEventListener("input", function () {
+    showAlert("", "");
+    if (state.playing && getCurrentTraceKey() !== state.traceKey) {
+      stopTimer();
+    }
+    renderFrame();
+  });
+
+  document.addEventListener("keydown", function (ev) {
+    var active = document.activeElement;
+    if (active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA" || active.tagName === "SELECT")) {
+      return;
+    }
+    if (document.querySelector("dialog[open]")) return;
+    if (ev.code === "Space") {
+      ev.preventDefault();
+      if (state.playing) pausePlayback();
+      else startPlayback();
+    } else if (ev.code === "ArrowRight") {
+      ev.preventDefault();
+      stepWord();
+    } else if (ev.key === "r" || ev.key === "R") {
+      ev.preventDefault();
+      restartPlayback();
+    }
+  });
+
+  // --- Live Web Speech API Session Mode ---
+  var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  function setMicStatus(label, cssClass) {
+    elMicBadge.textContent = label;
+    elMicBadge.className = "mic-state-badge" + (cssClass ? " " + cssClass : "");
+  }
+
+  function resetSilenceTimer() {
+    if (voice.silenceTimer !== null) {
+      clearTimeout(voice.silenceTimer);
+      voice.silenceTimer = null;
+    }
+    if (voice.active) {
+      voice.silenceTimer = setTimeout(function () {
+        if (voice.active) {
+          stopSpeakSession(false);
+        }
+      }, 2000);
+    }
+  }
+
+  function tokenizeTranscript(text) {
+    var clean = String(text || "").trim();
+    if (!clean) return [];
+    return clean.split(/\s+/).filter(Boolean);
+  }
+
+  function openNewSession(maxWasted) {
+    return fetch("/api/session", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ max_wasted: maxWasted })
+    }).then(function (r) {
+      return r.json().then(function (d) { return { ok: r.ok, status: r.status, data: d }; });
+    });
+  }
+
+  function feedWordToSession(sessionId, word) {
+    return fetch("/api/session/" + encodeURIComponent(sessionId) + "/word", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ word: word })
+    }).then(function (r) {
+      return r.json().then(function (d) { return { ok: r.ok, status: r.status, data: d }; });
+    });
+  }
+
+  function finishLiveSession(sessionId) {
+    return fetch("/api/session/" + encodeURIComponent(sessionId) + "/finish", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: "{}"
+    }).then(function (r) {
+      return r.json().then(function (d) { return { ok: r.ok, status: r.status, data: d }; });
+    });
+  }
+
+  function applyLiveStep(stepObj) {
+    voice.liveSteps.push(stepObj);
+    var committedAt = null;
+    var committedPid = null;
+    for (var i = 0; i < voice.liveSteps.length; i++) {
+      if (voice.liveSteps[i].commit) {
+        committedAt = voice.liveSteps[i].index;
+        committedPid = voice.liveSteps[i].commit.id;
+        break;
+      }
+    }
+    state.liveMode = true;
+    state.trace = {
+      steps: voice.liveSteps,
+      committed_at: committedAt,
+      committed_pid: committedPid,
+      words_early: null
+    };
+    state.playIndex = voice.liveSteps.length;
+    state.firstSetStep = computeFirstSetMap(voice.liveSteps);
+    renderFrame();
+  }
+
+  function enqueueLiveSync(stableWords) {
+    voice.queueChain = voice.queueChain.then(function () {
+      if (voice.aborted || !voice.sessionId) return;
+
+      // Detect if an earlier sent word was changed by the speech recogniser
+      var prefixBroken = false;
+      if (stableWords.length < voice.sentWords.length) {
+        prefixBroken = true;
+      } else {
+        for (var i = 0; i < voice.sentWords.length; i++) {
+          if (stableWords[i] !== voice.sentWords[i]) {
+            prefixBroken = true;
+            break;
+          }
+        }
+      }
+
+      if (prefixBroken) {
+        showAlert("the speech engine changed an earlier word, restarting this request", "warn");
+        var oldId = voice.sessionId;
+        voice.sessionId = null;
+        voice.sentWords = [];
+        voice.liveSteps = [];
+        return finishLiveSession(oldId).catch(function () {}).then(function () {
+          return openNewSession(parseInt(elBudgetSlider.value, 10));
+        }).then(function (res) {
+          if (!res.ok) {
+            showAlert((res.data && res.data.error) || "Could not restart session.", "error");
+            stopSpeakSession(true);
+            return;
+          }
+          voice.sessionId = res.data.session_id;
+          return sendNewSlice(stableWords);
+        });
+      }
+
+      return sendNewSlice(stableWords);
+    });
+  }
+
+  function sendNewSlice(stableWords) {
+    var startIdx = voice.sentWords.length;
+    var p = Promise.resolve();
+    for (var idx = startIdx; idx < stableWords.length; idx++) {
+      (function (w) {
+        p = p.then(function () {
+          if (voice.aborted || !voice.sessionId) return;
+          return feedWordToSession(voice.sessionId, w).then(function (res) {
+            if (!res.ok) {
+              if (res.status === 404) {
+                showAlert("Session expired. Press Restart or Speak to start a new session.", "error");
+                stopSpeakSession(true);
+              } else {
+                showAlert((res.data && res.data.error) || "Could not send word.", "error");
+              }
+              return;
+            }
+            voice.sentWords.push(w);
+            applyLiveStep(res.data);
+          }).catch(function () {
+            showAlert("The demo server is not running. Start it with: python demo/web_demo.py", "error");
+            stopSpeakSession(true);
+          });
+        });
+      })(stableWords[idx]);
+    }
+    return p;
+  }
+
+  function stopSpeakSession(abortOnly) {
+    if (voice.silenceTimer !== null) {
+      clearTimeout(voice.silenceTimer);
+      voice.silenceTimer = null;
+    }
+    voice.active = false;
+    elSpeakBtn.disabled = !SpeechRec;
+    elSpeakStopBtn.disabled = true;
+    if (voice.rec) {
+      try { voice.rec.stop(); } catch (e) {}
+    }
+    if (abortOnly) {
+      voice.aborted = true;
+      setMicStatus("stopped", "");
+      if (voice.sessionId) {
+        var oldSid = voice.sessionId;
+        voice.sessionId = null;
+        finishLiveSession(oldSid).catch(function () {});
+      }
+      return;
+    }
+
+    setMicStatus("stopped", "");
+    voice.queueChain = voice.queueChain.then(function () {
+      var sid = voice.sessionId;
+      voice.sessionId = null;
+      if (!sid || !voice.sentWords.length) {
+        state.liveMode = false;
+        renderFrame();
+        return;
+      }
+      return finishLiveSession(sid).then(function (res) {
+        if (!res.ok) {
+          showAlert(res.status === 404 ? "Session expired. Press Restart to try again." : ((res.data && res.data.error) || "Could not finish voice session."), "error");
+          return;
+        }
+        state.liveMode = false;
+        state.trace = res.data;
+        state.traceKey = res.data.text + "|W=" + elBudgetSlider.value;
+        elInput.value = res.data.text;
+        state.playIndex = res.data.steps.length;
+        state.firstSetStep = computeFirstSetMap(res.data.steps);
+        renderFrame();
+      }).catch(function () {
+        showAlert("The demo server is not running. Start it with: python demo/web_demo.py", "error");
+      });
+    });
+  }
+
+  if (!SpeechRec) {
+    elSpeakBtn.disabled = true;
+    setMicStatus("not supported", "");
+    var unsup = document.createElement("div");
+    unsup.textContent = "Speech recognition is not supported in this browser (try Chrome or Edge), or use the Voice simulation checkbox above.";
+    unsup.style.fontWeight = "700";
+    unsup.style.color = "var(--warn)";
+    elLiveTranscript.appendChild(unsup);
+    elLiveTranscript.classList.add("show");
+  } else {
+    elSpeakBtn.addEventListener("click", function () {
+      stopTimer();
+      showAlert("", "");
+      voice.aborted = false;
+      voice.sentWords = [];
+      voice.prevInterimWords = [];
+      voice.liveSteps = [];
+      voice.queueChain = Promise.resolve();
+      state.liveMode = true;
+      state.trace = { steps: [], committed_at: null, committed_pid: null, words_early: null };
+      state.playIndex = 0;
+      renderFrame();
+
+      openNewSession(parseInt(elBudgetSlider.value, 10)).then(function (res) {
+        if (!res.ok) {
+          showAlert((res.data && res.data.error) || "Could not start voice session.", "error");
+          state.liveMode = false;
+          renderFrame();
+          return;
+        }
+        voice.sessionId = res.data.session_id;
+        var rec = new SpeechRec();
+        rec.lang = elVoiceLang.value || "en-IN";
+        rec.interimResults = true;
+        rec.continuous = true;
+        voice.rec = rec;
+        voice.active = true;
+        elSpeakBtn.disabled = true;
+        elSpeakStopBtn.disabled = false;
+        setMicStatus("listening", "listening");
+        elLiveTranscript.textContent = "Listening… speak naturally.";
+        elLiveTranscript.classList.add("show");
+        resetSilenceTimer();
+
+        rec.onresult = function (ev) {
+          resetSilenceTimer();
+          var allWords = [];
+          var stableWords = [];
+          var anyFinalTail = false;
+          for (var r = 0; r < ev.results.length; r++) {
+            var resItem = ev.results[r];
+            var segText = (resItem[0] && resItem[0].transcript) ? resItem[0].transcript : "";
+            var segToks = tokenizeTranscript(segText);
+            var isFinal = !!resItem.isFinal;
+            for (var t = 0; t < segToks.length; t++) {
+              var gIdx = allWords.length;
+              allWords.push(segToks[t]);
+              if (isFinal) {
+                stableWords.push(segToks[t]);
+              } else if (gIdx < voice.prevInterimWords.length && voice.prevInterimWords[gIdx] === segToks[t] && stableWords.length === gIdx) {
+                stableWords.push(segToks[t]);
+              }
+            }
+            if (isFinal) anyFinalTail = true;
+          }
+          voice.prevInterimWords = allWords;
+          elInput.value = allWords.join(" ");
+          elLiveTranscript.textContent = "Live transcript: " + (allWords.join(" ") || "…") + (anyFinalTail ? "" : " (confirming stable words)");
+          if (stableWords.length > 0 || voice.sentWords.length > 0) {
+            enqueueLiveSync(stableWords);
+          }
+        };
+
+        rec.onerror = function (ev) {
+          if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
+            setMicStatus("permission denied", "denied");
+            showAlert("Microphone permission denied. Allow microphone access in browser settings or use Voice simulation.", "error");
+            stopSpeakSession(true);
+          } else if (ev.error !== "no-speech") {
+            showAlert("Speech error: " + ev.error, "error");
+            stopSpeakSession(false);
+          }
+        };
+
+        rec.onend = function () {
+          if (voice.active) {
+            stopSpeakSession(false);
+          }
+        };
+
+        rec.start();
+      }).catch(function () {
+        showAlert("The demo server is not running. Start it with: python demo/web_demo.py", "error");
+        state.liveMode = false;
+        renderFrame();
+      });
+    });
+
+    elSpeakStopBtn.addEventListener("click", function () {
+      stopSpeakSession(false);
+    });
+  }
+
+  // Presentation mode
+  elBtnPresent.addEventListener("click", function () {
+    var on = document.body.classList.toggle("presentation-mode");
+    elBtnPresent.setAttribute("aria-pressed", on ? "true" : "false");
+    elBtnPresent.classList.toggle("active-toggle", on);
+  });
+
+  // Accessible Dialogs
+  function openDialog(id) {
+    var dlg = document.getElementById(id);
+    if (dlg && typeof dlg.showModal === "function") dlg.showModal();
+  }
+  elBtnSafety.addEventListener("click", function () { openDialog("dialog-safety"); });
+  elBtnSummary.addEventListener("click", function () {
+    loadSummaryIntoDialog();
+    openDialog("dialog-summary");
+  });
+  elBtnBudget.addEventListener("click", function () {
+    loadBudgetIntoDialog();
+    openDialog("dialog-budget");
+  });
+
+  var closeBtns = document.querySelectorAll("button[data-close]");
+  for (var i = 0; i < closeBtns.length; i++) {
+    closeBtns[i].addEventListener("click", function (ev) {
+      var dlg = document.getElementById(ev.currentTarget.getAttribute("data-close"));
+      if (dlg) dlg.close();
+    });
+  }
+
+  function loadSummaryIntoDialog() {
+    var body = document.getElementById("summary-body");
+    clearChildren(body);
+    var p = document.createElement("p");
+    p.textContent = "Loading benchmark results…";
+    body.appendChild(p);
+
+    fetch("/api/summary")
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        clearChildren(body);
+        if (!data || !data.available) {
+          var note = document.createElement("p");
+          note.textContent = "Summary numbers are not generated yet. Run python scripts/summarize_run.py --log outputs/dev_run.jsonl to generate outputs/summary_numbers.json.";
+          body.appendChild(note);
+          return;
+        }
+        var table = document.createElement("table");
+        table.className = "summary-table";
+        var thead = document.createElement("thead");
+        var hr = document.createElement("tr");
+        var cols = ["Split", "Agent", "Accuracy", "Wrong commits", "Words early", "Searches/req", "SCORE"];
+        for (var c = 0; c < cols.length; c++) {
+          var th = document.createElement("th");
+          th.textContent = cols[c];
+          hr.appendChild(th);
+        }
+        thead.appendChild(hr);
+        table.appendChild(thead);
+
+        var tbody = document.createElement("tbody");
+        var splits = ["dev", "tune", "validation"];
+        for (var s = 0; s < splits.length; s++) {
+          var sk = splits[s];
+          if (!data[sk]) continue;
+          var agents = ["baseline", "ours"];
+          for (var a = 0; a < agents.length; a++) {
+            var ak = agents[a];
+            var m = data[sk][ak];
+            if (!m) continue;
+            var tr = document.createElement("tr");
+            var vals = [
+              sk,
+              ak,
+              Number(m.accuracy).toFixed(3),
+              String(m.wrong_commits),
+              Number(m.early_words).toFixed(2) + " (" + Number(m.early_pct).toFixed(1) + "%)",
+              Number(m.searches).toFixed(2),
+              Number(m.score).toFixed(1)
+            ];
+            for (var v = 0; v < vals.length; v++) {
+              var td = document.createElement("td");
+              td.textContent = vals[v];
+              tr.appendChild(td);
+            }
+            tbody.appendChild(tr);
+          }
+        }
+        table.appendChild(tbody);
+        body.appendChild(table);
+      })
+      .catch(function () {
+        clearChildren(body);
+        var errP = document.createElement("p");
+        errP.textContent = "Summary data could not be loaded (check that python demo/web_demo.py is running).";
+        body.appendChild(errP);
+      });
+  }
+
+  function loadBudgetIntoDialog() {
+    var body = document.getElementById("budget-body");
+    clearChildren(body);
+    var p = document.createElement("p");
+    p.textContent = "Loading search budget sweep…";
+    body.appendChild(p);
+
+    fetch("/api/budget")
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        clearChildren(body);
+        if (!data || !data.available || !data.rows || !data.rows.length) {
+          var note = document.createElement("p");
+          note.textContent = "Search budget sweep data is unavailable. Run python scripts/search_budget.py to generate outputs/search_budget.json.";
+          body.appendChild(note);
+          return;
+        }
+        var table = document.createElement("table");
+        table.className = "summary-table";
+        var thead = document.createElement("thead");
+        var hr = document.createElement("tr");
+        var cols = ["Dataset", "W (max wasted)", "Accuracy", "Wrong", "Earliness", "Searches/req", "Wasted/req", "SCORE"];
+        for (var c = 0; c < cols.length; c++) {
+          var th = document.createElement("th");
+          th.textContent = cols[c];
+          hr.appendChild(th);
+        }
+        thead.appendChild(hr);
+        table.appendChild(thead);
+
+        var tbody = document.createElement("tbody");
+        for (var r = 0; r < data.rows.length; r++) {
+          var row = data.rows[r];
+          var tr = document.createElement("tr");
+          var vals = [
+            row.dataset,
+            String(row.max_wasted),
+            Number(row.accuracy).toFixed(3),
+            String(row.wrong_commits),
+            Number(row.early_pct).toFixed(1) + "%",
+            Number(row.searches_per_req).toFixed(2),
+            Number(row.wasted_per_req).toFixed(2),
+            Number(row.score).toFixed(1)
+          ];
+          for (var v = 0; v < vals.length; v++) {
+            var td = document.createElement("td");
+            td.textContent = vals[v];
+            tr.appendChild(td);
+          }
+          tbody.appendChild(tr);
+        }
+        table.appendChild(tbody);
+        body.appendChild(table);
+      })
+      .catch(function () {
+        clearChildren(body);
+        var errP = document.createElement("p");
+        errP.textContent = "Search budget sweep data is unavailable right now.";
+        body.appendChild(errP);
+      });
+  }
+
+  function loadExamples() {
+    fetch("/api/examples")
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (data && typeof data.default_max_wasted === "number") {
+          elBudgetSlider.value = String(data.default_max_wasted);
+          elBudgetLabel.textContent = String(data.default_max_wasted);
+        }
+        clearChildren(elChips);
+        var list = (data && data.examples) || [];
+        for (var i = 0; i < list.length; i++) {
+          (function (item, idx) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "chip-btn";
+            btn.textContent = item.label;
+            btn.addEventListener("click", function () {
+              stopTimer();
+              if (voice.active) stopSpeakSession(true);
+              state.liveMode = false;
+              elInput.value = item.text;
+              state.trace = null;
+              state.traceKey = "";
+              state.playIndex = 0;
+              var all = elChips.querySelectorAll(".chip-btn");
+              for (var k = 0; k < all.length; k++) all[k].classList.remove("selected");
+              btn.classList.add("selected");
+              showAlert("", "");
+              renderFrame();
+            });
+            elChips.appendChild(btn);
+            if (idx === 0 && !elInput.value.trim()) {
+              elInput.value = item.text;
+              btn.classList.add("selected");
+            }
+          })(list[i], i);
+        }
+      })
+      .catch(function () {
+        showAlert("The demo server is not running. Start it with: python demo/web_demo.py", "error");
+      });
+  }
+
+  buildEmptyFilterCards();
+  renderGatesAndReadiness(null);
+  renderFrame();
+  loadExamples();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,347 @@
+{
+  "joota": {
+    "field": "category",
+    "value": ["running shoes", "sneakers"],
+    "confidence": "low"
+  },
+  "jootay": {
+    "field": "category",
+    "value": ["running shoes", "sneakers"],
+    "confidence": "low"
+  },
+  "joote": {
+    "field": "category",
+    "value": ["running shoes", "sneakers"],
+    "confidence": "low"
+  },
+  "jootein": {
+    "field": "category",
+    "value": ["running shoes", "sneakers"],
+    "confidence": "low"
+  },
+  "jootey": {
+    "field": "category",
+    "value": ["running shoes", "sneakers"],
+    "confidence": "low"
+  },
+  "juta": {
+    "field": "category",
+    "value": ["running shoes", "sneakers"],
+    "confidence": "low"
+  },
+  "jute": {
+    "field": "category",
+    "value": ["running shoes", "sneakers"],
+    "confidence": "low"
+  },
+  "jhola": {
+    "field": "category",
+    "value": "backpacks",
+    "confidence": "low"
+  },
+  "thaila": {
+    "field": "category",
+    "value": "backpacks",
+    "confidence": "low"
+  },
+  "thaili": {
+    "field": "category",
+    "value": "backpacks",
+    "confidence": "low"
+  },
+  "topee": {
+    "field": "category",
+    "value": "caps",
+    "confidence": "high"
+  },
+  "topi": {
+    "field": "category",
+    "value": "caps",
+    "confidence": "high"
+  },
+  "topiyan": {
+    "field": "category",
+    "value": "caps",
+    "confidence": "high"
+  },
+  "kameez": {
+    "field": "category",
+    "value": "kurtas",
+    "confidence": "low"
+  },
+  "kamiz": {
+    "field": "category",
+    "value": "kurtas",
+    "confidence": "low"
+  },
+  "ghadi": {
+    "field": "category",
+    "value": "watches",
+    "confidence": "high"
+  },
+  "ghadiya": {
+    "field": "category",
+    "value": "watches",
+    "confidence": "high"
+  },
+  "ghadiyaan": {
+    "field": "category",
+    "value": "watches",
+    "confidence": "high"
+  },
+  "ghadiyan": {
+    "field": "category",
+    "value": "watches",
+    "confidence": "high"
+  },
+  "kaala": {
+    "field": "colour",
+    "value": "black",
+    "confidence": "high"
+  },
+  "kaalaa": {
+    "field": "colour",
+    "value": "black",
+    "confidence": "high"
+  },
+  "kaale": {
+    "field": "colour",
+    "value": "black",
+    "confidence": "high"
+  },
+  "kaali": {
+    "field": "colour",
+    "value": "black",
+    "confidence": "high"
+  },
+  "kala": {
+    "field": "colour",
+    "value": "black",
+    "confidence": "high"
+  },
+  "kale": {
+    "field": "colour",
+    "value": "black",
+    "confidence": "high"
+  },
+  "kali": {
+    "field": "colour",
+    "value": "black",
+    "confidence": "high"
+  },
+  "aasmani": {
+    "field": "colour",
+    "value": "blue",
+    "confidence": "low"
+  },
+  "firozi": {
+    "field": "colour",
+    "value": "blue",
+    "confidence": "low"
+  },
+  "neela": {
+    "field": "colour",
+    "value": "blue",
+    "confidence": "high"
+  },
+  "neelaa": {
+    "field": "colour",
+    "value": "blue",
+    "confidence": "high"
+  },
+  "neele": {
+    "field": "colour",
+    "value": "blue",
+    "confidence": "high"
+  },
+  "neeli": {
+    "field": "colour",
+    "value": "blue",
+    "confidence": "high"
+  },
+  "nila": {
+    "field": "colour",
+    "value": "blue",
+    "confidence": "high"
+  },
+  "nile": {
+    "field": "colour",
+    "value": "blue",
+    "confidence": "high"
+  },
+  "nili": {
+    "field": "colour",
+    "value": "blue",
+    "confidence": "high"
+  },
+  "badami": {
+    "field": "colour",
+    "value": "brown",
+    "confidence": "low"
+  },
+  "bhoora": {
+    "field": "colour",
+    "value": "brown",
+    "confidence": "high"
+  },
+  "bhoore": {
+    "field": "colour",
+    "value": "brown",
+    "confidence": "high"
+  },
+  "bhoori": {
+    "field": "colour",
+    "value": "brown",
+    "confidence": "high"
+  },
+  "bhura": {
+    "field": "colour",
+    "value": "brown",
+    "confidence": "high"
+  },
+  "bhure": {
+    "field": "colour",
+    "value": "brown",
+    "confidence": "high"
+  },
+  "bhuri": {
+    "field": "colour",
+    "value": "brown",
+    "confidence": "high"
+  },
+  "kathai": {
+    "field": "colour",
+    "value": "brown",
+    "confidence": "low"
+  },
+  "sunehra": {
+    "field": "colour",
+    "value": "gold",
+    "confidence": "high"
+  },
+  "sunehri": {
+    "field": "colour",
+    "value": "gold",
+    "confidence": "high"
+  },
+  "hara": {
+    "field": "colour",
+    "value": "green",
+    "confidence": "high"
+  },
+  "haraa": {
+    "field": "colour",
+    "value": "green",
+    "confidence": "high"
+  },
+  "hare": {
+    "field": "colour",
+    "value": "green",
+    "confidence": "high"
+  },
+  "hari": {
+    "field": "colour",
+    "value": "green",
+    "confidence": "high"
+  },
+  "dhusar": {
+    "field": "colour",
+    "value": "grey",
+    "confidence": "low"
+  },
+  "sleti": {
+    "field": "colour",
+    "value": "grey",
+    "confidence": "low"
+  },
+  "jamuni": {
+    "field": "colour",
+    "value": "maroon",
+    "confidence": "low"
+  },
+  "gulaabi": {
+    "field": "colour",
+    "value": "pink",
+    "confidence": "high"
+  },
+  "gulabi": {
+    "field": "colour",
+    "value": "pink",
+    "confidence": "high"
+  },
+  "laal": {
+    "field": "colour",
+    "value": "red",
+    "confidence": "high"
+  },
+  "lal": {
+    "field": "colour",
+    "value": "red",
+    "confidence": "high"
+  },
+  "chaandi": {
+    "field": "colour",
+    "value": "silver",
+    "confidence": "high"
+  },
+  "chandi": {
+    "field": "colour",
+    "value": "silver",
+    "confidence": "high"
+  },
+  "doodhiya": {
+    "field": "colour",
+    "value": "white",
+    "confidence": "low"
+  },
+  "safaid": {
+    "field": "colour",
+    "value": "white",
+    "confidence": "high"
+  },
+  "safed": {
+    "field": "colour",
+    "value": "white",
+    "confidence": "high"
+  },
+  "haldi": {
+    "field": "colour",
+    "value": "yellow",
+    "confidence": "low"
+  },
+  "peela": {
+    "field": "colour",
+    "value": "yellow",
+    "confidence": "high"
+  },
+  "peelaa": {
+    "field": "colour",
+    "value": "yellow",
+    "confidence": "high"
+  },
+  "peele": {
+    "field": "colour",
+    "value": "yellow",
+    "confidence": "high"
+  },
+  "peeli": {
+    "field": "colour",
+    "value": "yellow",
+    "confidence": "high"
+  },
+  "pila": {
+    "field": "colour",
+    "value": "yellow",
+    "confidence": "high"
+  },
+  "pile": {
+    "field": "colour",
+    "value": "yellow",
+    "confidence": "high"
+  },
+  "pili": {
+    "field": "colour",
+    "value": "yellow",
+    "confidence": "high"
+  }
+}

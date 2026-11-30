@@ -1,0 +1,4 @@
+streamlit
+# Optional local speech-to-text for demo/voice.py (install one; first transcription downloads Whisper model weights, e.g. base ~145 MB):
+# faster-whisper
+# openai-whisper

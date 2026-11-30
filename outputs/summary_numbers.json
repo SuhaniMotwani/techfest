@@ -1,0 +1,80 @@
+{
+  "dev": {
+    "ours": {
+      "requests": 300,
+      "accuracy": 1.0,
+      "wrong_commits": 0,
+      "wrong_reqs": 0,
+      "early_words": 1.027,
+      "early_pct": 7.25,
+      "oracle_pct": 16.29,
+      "searches": 1.693,
+      "wasted": 0.693,
+      "score": 42.96
+    },
+    "baseline": {
+      "requests": 300,
+      "accuracy": 0.5267,
+      "wrong_commits": 0,
+      "wrong_reqs": 0,
+      "early_words": 0.0,
+      "early_pct": 0.0,
+      "oracle_pct": 16.29,
+      "searches": 1.533,
+      "wasted": 0.533,
+      "score": 20.0
+    }
+  },
+  "tune": {
+    "ours": {
+      "requests": 211,
+      "accuracy": 1.0,
+      "wrong_commits": 0,
+      "wrong_reqs": 0,
+      "early_words": 0.981,
+      "early_pct": 6.88,
+      "oracle_pct": 15.32,
+      "searches": 1.659,
+      "wasted": 0.659,
+      "score": 42.81
+    },
+    "baseline": {
+      "requests": 211,
+      "accuracy": 0.545,
+      "wrong_commits": 0,
+      "wrong_reqs": 0,
+      "early_words": 0.0,
+      "early_pct": 0.0,
+      "oracle_pct": 15.32,
+      "searches": 1.502,
+      "wasted": 0.502,
+      "score": 20.8
+    }
+  },
+  "validation": {
+    "ours": {
+      "requests": 89,
+      "accuracy": 1.0,
+      "wrong_commits": 0,
+      "wrong_reqs": 0,
+      "early_words": 1.135,
+      "early_pct": 8.14,
+      "oracle_pct": 18.59,
+      "searches": 1.775,
+      "wasted": 0.775,
+      "score": 43.33
+    },
+    "baseline": {
+      "requests": 89,
+      "accuracy": 0.4831,
+      "wrong_commits": 0,
+      "wrong_reqs": 0,
+      "early_words": 0.0,
+      "early_pct": 0.0,
+      "oracle_pct": 18.59,
+      "searches": 1.607,
+      "wasted": 0.607,
+      "score": 18.11
+    }
+  }
+}

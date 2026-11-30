@@ -1,0 +1,51 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets/
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+# Generated / large / originals
+_originals/
+*.zip
+outputs/cache/
+*.pkl
+*.joblib
+*.bin
+*.safetensors
+*.wav
+*.mp3
+audio_samples/
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.bak
+# Agent scratch
+.antigravity/
+.gemini/
+.agent_scratch/
+*.log
+tmp/
+# Uncomment ONLY if the organisers do not allow publishing the data:
+# starter_kit/catalogue.csv
+# starter_kit/dev.jsonl
+
+.streamlit/
+*.pt
+*.ckpt
+*.gguf
+models/
+.cache/
